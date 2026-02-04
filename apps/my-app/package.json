@@ -1,0 +1,41 @@
+{
+  "name": "@repro/my-app",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "targets": {
+      "build": {
+        "executor": "@nx/esbuild:esbuild",
+        "defaultConfiguration": "production",
+        "options": {
+          "platform": "node",
+          "outputPath": "apps/my-app/dist",
+          "format": [
+            "cjs"
+          ],
+          "bundle": true,
+          "main": "apps/my-app/src/main.ts",
+          "tsConfig": "apps/my-app/tsconfig.json"
+        },
+        "configurations": {
+          "production": {
+            "generateLockfile": true
+          }
+        }
+      },
+      "prune-lockfile": {
+        "dependsOn": [
+          "build"
+        ],
+        "executor": "@nx/js:prune-lockfile",
+        "options": {
+          "buildTarget": "build"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "@repro/lib": "workspace:^",
+    "fastify": "^5.0.0"
+  }
+}
